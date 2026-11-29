@@ -1,34 +1,72 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>أرشيف الدروس والخطب</title><meta name="theme-color" content="#0f5a46">
+<title>أرشيف الدروس والخطب</title><meta name="theme-color" content="#0F7558">
 <link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--g:#0f5a46;--g2:#e6f2ee;--ink:#1d2b27;--mut:#6b7c76;--bg:#f7f6f1;--card:#fff;--line:#e3e8e5}
-*{box-sizing:border-box;margin:0}body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:110px;font-size:16px}
-header{background:var(--g);color:#fff;padding:18px 16px 22px;text-align:center}
-header h1{font-size:20px}header p{font-size:13px;opacity:.85;margin-top:4px}
-main{max-width:640px;margin:0 auto;padding:12px}
-.search{display:flex;gap:8px;margin:-18px 0 12px}
-.search input{flex:1;min-width:0;font-size:15px;border:1px solid var(--line);border-radius:14px;padding:13px 14px;font-size:16px;background:#fff;box-shadow:0 2px 8px #0001}
-.btn{border:0;border-radius:14px;padding:12px 14px;font-size:15px;background:var(--g);color:#fff;cursor:pointer}
-.btn.l{background:var(--g2);color:var(--g)}
-.tabs{display:flex;gap:6px;margin:6px 0 10px;overflow-x:auto}.tabs button{flex:1;white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 12px;font-size:14px;color:var(--ink)}
-.tabs button.on{background:var(--g);color:#fff;border-color:var(--g)}
-h2{font-size:15px;margin:14px 2px 8px;color:var(--g)}
-.item{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px;margin-bottom:8px}
-.item .pl{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--g);color:#fff;font-size:16px}
-.item .t{flex:1;min-width:0}.t b{display:block;font-size:15px;line-height:1.4}.t small{color:var(--mut);font-size:12.5px}.du{flex:none;font-size:12.5px;color:var(--mut);direction:ltr;unicode-bidi:isolate;white-space:nowrap}.t small i{font-style:normal;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
-.item .h{border:0;background:none;font-size:20px;color:#b9c3bf}.item .h.on{color:#d23b4e}
+/* Norsal.ttf: انسخه جنب الصفحة (نفس فكرة الداشبورد norsal.css). لو مش موجود بيرجع تلقائيا لـ IBM Plex */
+@font-face{font-family:"Norsal";src:url("Norsal.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root{--g:#0F7558;--gd:#084A38;--gold:#C79A2B;--ink:#22302B;--mut:#7E8A84;--bg:#F7F4EC;--card:#fff;--line:#E4DED0;--soft:#E9F4EF}
+*{box-sizing:border-box;margin:0}
+body{font-family:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:130px;font-size:16px}
+header{background:linear-gradient(160deg,var(--g),var(--gd));color:#fff;padding:30px 16px 48px;text-align:center;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at center,#ffffff14 1.2px,transparent 1.3px);background-size:22px 22px;pointer-events:none}
+header h1{font-family:"Norsal","IBM Plex Sans Arabic",sans-serif;font-weight:800;font-size:25px;position:relative}
+header p{font-size:13px;opacity:.88;margin-top:6px;position:relative}
+main{max-width:640px;margin:0 auto;padding:0 14px}
+.search{display:flex;flex-direction:column;gap:10px;margin:-26px 0 12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 8px 22px #084a3812}
+.search input{flex:1;min-width:0;font-family:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);color:var(--ink)}
+.search input:focus{outline:2px solid #0f755833;border-color:var(--g)}
+.btn{border:0;border-radius:12px;padding:12px 14px;font-size:15px;font-family:inherit;background:var(--g);color:#fff;cursor:pointer}
+#rnd{padding:13px;font-size:16px;font-weight:700;background:linear-gradient(160deg,var(--g),var(--gd));box-shadow:0 5px 14px #0f755838;border-radius:12px}
+.btn.l{background:var(--soft);color:var(--gd);font-weight:600}
+.tabs{display:flex;gap:6px;margin:4px 0 6px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1;white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 12px;font-size:14px;font-family:inherit;color:var(--ink);cursor:pointer}
+.tabs button.on{background:linear-gradient(160deg,var(--g),var(--gd));color:#fff;border-color:transparent}
+h2{font-family:"Norsal","IBM Plex Sans Arabic",sans-serif;font-weight:800;font-size:16px;margin:18px 2px 10px;color:var(--gd);display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:7px;height:7px;background:var(--gold);border-radius:2px;transform:rotate(45deg);flex:none}
+.item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.item .pl{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--g);font-size:14px;cursor:pointer}
+.item .pl:hover{background:var(--g);color:#fff}
+.item .t{flex:1;min-width:0}.t b{display:block;font-size:15px;line-height:1.45}.t small{color:var(--mut);font-size:12.5px}
+.du{flex:none;font-size:11.5px;color:var(--mut);direction:ltr;unicode-bidi:isolate;white-space:nowrap;background:var(--bg);border-radius:999px;padding:3px 9px}
+.t small i{font-style:normal;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.item .h{border:0;background:none;font-size:19px;color:#C9CFC9;cursor:pointer}
+.item .h.on{color:var(--gold)}
+#top{counter-reset:r}
+#top .item{position:relative}
+#top .item::before{counter-increment:r;content:counter(r);font-family:"Norsal","IBM Plex Sans Arabic",sans-serif;font-weight:800;color:var(--gold);font-size:14px;flex:none;width:20px;text-align:center}
 .empty{text-align:center;color:var(--mut);padding:30px 10px;background:#fff;border-radius:14px;border:1px dashed var(--line)}
-#bar{position:fixed;inset:auto 0 0 0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:none;box-shadow:0 -4px 16px #0001}
-#bar .n{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#bar audio{width:100%;height:36px;margin-top:6px}
-#bar .r{display:flex;gap:6px;margin-top:6px}#bar .r a,#bar .r button{flex:1;text-align:center;text-decoration:none;font-size:13px;padding:8px 4px}
-.toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#222;color:#fff;border-radius:10px;padding:9px 14px;font-size:14px;display:none;z-index:9}
+#bar{position:fixed;inset:auto 0 0 0;background:#fff;border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:none;box-shadow:0 -8px 26px #084a381a;border-radius:18px 18px 0 0}
+#bar .n{font-size:14px;font-weight:700;color:var(--gd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar audio{width:100%;height:38px;margin-top:8px}
+#bar .r{display:flex;gap:8px;margin-top:8px}#bar .r a,#bar .r button{flex:1;text-align:center;text-decoration:none;font-size:13.5px;padding:9px 4px}
+.toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:var(--gd);color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;display:none;z-index:9}
+@media(min-width:960px){
+body{padding-bottom:150px}
+header{padding:44px 16px 60px}header h1{font-size:33px}header p{font-size:14.5px}
+main{max-width:1060px;padding:0 24px}
+.search{flex-direction:row;align-items:center;margin:-30px 0 16px;padding:14px}
+#rnd{flex:none;padding:13px 30px}
+.tabs{max-width:520px}
+#top{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px}
+#top .item{flex-wrap:wrap;justify-content:center;text-align:center;row-gap:6px;padding:16px 12px;margin-bottom:0}
+#top .item::before{position:absolute;top:8px;inset-inline-start:10px;width:auto}
+#top .item .pl{margin:0 auto;width:46px;height:46px}
+#top .item .t{flex:1 1 100%}
+#top .item .t b{font-size:13.5px}
+#top .item .t small{font-size:11.5px}
+#top .item .du{margin:0 auto}
+#top .item .h{padding:0 6px}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+#bar{inset:auto auto 16px 50%;transform:translateX(-50%);width:min(820px,94%);border:1px solid var(--line);border-radius:18px;padding:14px 18px}
+}
 </style></head><body>
 <header><h1>أرشيف الدروس والخطب</h1><p>استمع وحمّل وشارك</p></header>
 <main>
-<div class="search"><input id="q" type="search" placeholder="ابحث بالعنوان أو المسجد" aria-label="بحث"><button class="btn" id="rnd">خطبة عشوائية</button></div>
+<div class="search"><input id="q" type="search" placeholder="ابحث بالعنوان أو المسجد" aria-label="بحث"><button class="btn" id="rnd">استمع لخطبة عشوائية</button></div>
 <div class="tabs" id="tabs"><button data-s="" class="on">الكل</button><button data-s="khutba">خطب</button><button data-s="lesson">دروس</button><button data-s="tilawa">تلاوات</button></div>
 <div id="topw"><h2>الأكثر استماعًا هذا الأسبوع</h2><div id="top"></div></div>
 <h2 id="lh">كل المقاطع</h2><div id="list"></div>
