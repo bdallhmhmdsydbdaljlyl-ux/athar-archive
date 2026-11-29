@@ -1,0 +1,71 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>أرشيف الدروس والخطب</title><meta name="theme-color" content="#0f5a46">
+<link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex">
+<style>
+:root{--g:#0f5a46;--g2:#e6f2ee;--ink:#1d2b27;--mut:#6b7c76;--bg:#f7f6f1;--card:#fff;--line:#e3e8e5}
+*{box-sizing:border-box;margin:0}body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:110px;font-size:16px}
+header{background:var(--g);color:#fff;padding:18px 16px 22px;text-align:center}
+header h1{font-size:20px}header p{font-size:13px;opacity:.85;margin-top:4px}
+main{max-width:640px;margin:0 auto;padding:12px}
+.search{display:flex;gap:8px;margin:-18px 0 12px}
+.search input{flex:1;min-width:0;font-size:15px;border:1px solid var(--line);border-radius:14px;padding:13px 14px;font-size:16px;background:#fff;box-shadow:0 2px 8px #0001}
+.btn{border:0;border-radius:14px;padding:12px 14px;font-size:15px;background:var(--g);color:#fff;cursor:pointer}
+.btn.l{background:var(--g2);color:var(--g)}
+.tabs{display:flex;gap:6px;margin:6px 0 10px;overflow-x:auto}.tabs button{flex:1;white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 12px;font-size:14px;color:var(--ink)}
+.tabs button.on{background:var(--g);color:#fff;border-color:var(--g)}
+h2{font-size:15px;margin:14px 2px 8px;color:var(--g)}
+.item{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px;margin-bottom:8px}
+.item .pl{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--g);color:#fff;font-size:16px}
+.item .t{flex:1;min-width:0}.t b{display:block;font-size:15px;line-height:1.4}.t small{color:var(--mut);font-size:12.5px}
+.item .h{border:0;background:none;font-size:20px;color:#b9c3bf}.item .h.on{color:#d23b4e}
+.empty{text-align:center;color:var(--mut);padding:30px 10px;background:#fff;border-radius:14px;border:1px dashed var(--line)}
+#bar{position:fixed;inset:auto 0 0 0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:none;box-shadow:0 -4px 16px #0001}
+#bar .n{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar audio{width:100%;height:36px;margin-top:6px}
+#bar .r{display:flex;gap:6px;margin-top:6px}#bar .r a,#bar .r button{flex:1;text-align:center;text-decoration:none;font-size:13px;padding:8px 4px}
+.toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#222;color:#fff;border-radius:10px;padding:9px 14px;font-size:14px;display:none;z-index:9}
+</style></head><body>
+<header><h1>أرشيف الدروس والخطب</h1><p>استمع وحمّل وشارك</p></header>
+<main>
+<div class="search"><input id="q" type="search" placeholder="ابحث بالعنوان أو المسجد" aria-label="بحث"><button class="btn" id="rnd">خطبة عشوائية</button></div>
+<div class="tabs" id="tabs"><button data-s="" class="on">الكل</button><button data-s="khutba">خطب</button><button data-s="lesson">دروس</button><button data-s="tilawa">تلاوات</button></div>
+<div id="topw"><h2>الأكثر استماعًا هذا الأسبوع</h2><div id="top"></div></div>
+<h2 id="lh">كل المقاطع</h2><div id="list"></div>
+</main>
+<div id="bar"><div class="n" id="bn"></div><audio id="au" controls preload="none"></audio>
+<div class="r"><button class="btn l" id="sh">مشاركة</button><a class="btn l" id="dl" download>تحميل MP3</a><button class="btn l" id="nx">التالي</button></div></div>
+<div class="toast" id="ts"></div>
+<script>
+var U="https://nmtqcvwklxvswjfvolrm.supabase.co",K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5tdHFjdndrbHh2c3dqZnZvbHJtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1MTQzOTcsImV4cCI6MjExMTA5MDM5N30.4H0mf1tue77co_dLDExmdyqJyBAFh1VmYsp0GWHUfoY",SEC={khutba:"خطبة",lesson:"درس",tilawa:"تلاوة"};
+var DEMO=/[?&]demo=1/.test(location.search),all=[],cur=null,sec="",qs="",likes=JSON.parse(localStorage.getItem("lk")||"{}");
+function $(i){return document.getElementById(i)}
+function api(p,o){o=o||{};o.headers={apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"};return fetch(U+p,o).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function toast(t){var e=$("ts");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},2000)}
+function fmt(s){if(!s)return"";var m=Math.round(s/60);return m>=60?Math.floor(m/60)+" س "+(m%60)+" د":m+" دقيقة"}
+function url(a){return"https://archive.org/download/"+encodeURIComponent(a.ia_identifier)+"/"+encodeURIComponent(a.ia_filename)}
+function row(a){var d=document.createElement("div");d.className="item";
+var meta=[SEC[a.section],a.mosque,a.sheikh,fmt(a.duration_s)].filter(Boolean).join(" · ");
+d.innerHTML='<button class="pl" aria-label="تشغيل">▶</button><div class="t"><b></b><small></small></div><button class="h" aria-label="إعجاب">♥</button>';
+d.querySelector("b").textContent=a.title;d.querySelector("small").textContent=meta;
+d.querySelector(".pl").onclick=function(){play(a)};var h=d.querySelector(".h");if(likes[a.id])h.className="h on";
+h.onclick=function(){var on=!likes[a.id];likes[a.id]=on;if(!on)delete likes[a.id];localStorage.setItem("lk",JSON.stringify(likes));h.className="h"+(on?" on":"");
+if(!DEMO)api("/rest/v1/rpc/archive_like",{method:"POST",body:JSON.stringify({p_id:a.id,p_delta:on?1:-1})}).catch(function(){})};return d}
+function draw(){var q=qs.trim(),L=all.filter(function(a){return(!sec||a.section===sec)&&(!q||(a.title+" "+a.mosque+" "+a.sheikh).indexOf(q)>-1)});
+var l=$("list");l.innerHTML="";$("lh").textContent=q?"نتائج البحث":"كل المقاطع";
+if(!L.length){l.innerHTML='<div class="empty">'+(all.length?"مفيش نتيجة":"لسه مفيش مقاطع هنا. قريبًا بإذن الله")+'</div>';return}
+L.forEach(function(a){l.appendChild(row(a))})}
+function play(a){cur=a;$("bar").style.display="block";$("bn").textContent=a.title;var au=$("au");au.src=url(a);$("dl").href=url(a);$("dl").setAttribute("download",a.title+".mp3");
+au.play().catch(function(){});if(!DEMO)api("/rest/v1/rpc/archive_play",{method:"POST",body:JSON.stringify({p_id:a.id})}).catch(function(){});history.replaceState(null,"","?t="+a.id+(DEMO?"&demo=1":""))}
+function next(){var L=all.filter(function(a){return!sec||a.section===sec}),i=L.findIndex(function(a){return cur&&a.id===cur.id});if(L.length)play(L[(i+1)%L.length])}
+$("au").onended=next;$("nx").onclick=next;
+$("sh").onclick=function(){var u=location.origin+location.pathname+"?t="+cur.id;if(navigator.share)navigator.share({title:cur.title,url:u}).catch(function(){});else if(navigator.clipboard){navigator.clipboard.writeText(u);toast("اتنسخ الرابط")}};
+$("rnd").onclick=function(){var K2=all.filter(function(a){return a.section==="khutba"});if(!K2.length)return toast("مفيش خطب لسه");play(K2[Math.floor(Math.random()*K2.length)])};
+$("q").oninput=function(){qs=this.value;draw()};
+$("tabs").onclick=function(e){var s=e.target.getAttribute("data-s");if(s===null)return;sec=s;[].forEach.call(this.children,function(b){b.className=b===e.target?"on":""});draw()};
+function drawTop(t){var w=$("top");if(!t.length){$("topw").style.display="none";return}$("topw").style.display="";w.innerHTML="";t.slice(0,5).forEach(function(a){w.appendChild(row(a))})}
+function load(){if(DEMO){all=[{id:1,section:"khutba",title:"فضل الصبر عند البلاء",mosque:"مسجد الرحمن",sheikh:"الشيخ محمد",duration_s:1873,ia_identifier:"x",ia_filename:"x.mp3"},{id:2,section:"lesson",title:"تفسير سورة البلد (1)",mosque:"مسجد النور",sheikh:"الشيخ محمد",duration_s:3711,ia_identifier:"x",ia_filename:"y.mp3"},{id:3,section:"khutba",title:"حقوق الجار",mosque:"مسجد الرحمن",sheikh:"الشيخ محمد",duration_s:2155,ia_identifier:"x",ia_filename:"z.mp3"},{id:4,section:"tilawa",title:"تلاوة من سورة الكهف",mosque:"مسجد النور",sheikh:"الشيخ محمد",duration_s:900,ia_identifier:"x",ia_filename:"w.mp3"}];drawTop(all.slice(0,3));draw();return}
+api("/rest/v1/archive_public?select=*&order=recorded_on.desc.nullslast,id.desc&limit=1000").then(function(r){all=r;draw();var t=new URLSearchParams(location.search).get("t");if(t){var a=all.find(function(x){return String(x.id)===t});if(a)play(a)}}).catch(function(){$("list").innerHTML='<div class="empty">تعذّر التحميل. جرّب بعد شوية</div>'});
+api("/rest/v1/rpc/archive_top",{method:"POST",body:JSON.stringify({p_days:7})}).then(drawTop).catch(function(){$("topw").style.display="none"})}
+load();if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+</script></body></html>
