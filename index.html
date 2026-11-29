@@ -17,7 +17,7 @@ main{max-width:640px;margin:0 auto;padding:12px}
 h2{font-size:15px;margin:14px 2px 8px;color:var(--g)}
 .item{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px;margin-bottom:8px}
 .item .pl{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--g);color:#fff;font-size:16px}
-.item .t{flex:1;min-width:0}.t b{display:block;font-size:15px;line-height:1.4}.t small{color:var(--mut);font-size:12.5px}
+.item .t{flex:1;min-width:0}.t b{display:block;font-size:15px;line-height:1.4}.t small{color:var(--mut);font-size:12.5px}.du{flex:none;font-size:12.5px;color:var(--mut);direction:ltr;unicode-bidi:isolate;white-space:nowrap}.t small i{font-style:normal;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 .item .h{border:0;background:none;font-size:20px;color:#b9c3bf}.item .h.on{color:#d23b4e}
 .empty{text-align:center;color:var(--mut);padding:30px 10px;background:#fff;border-radius:14px;border:1px dashed var(--line)}
 #bar{position:fixed;inset:auto 0 0 0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:none;box-shadow:0 -4px 16px #0001}
@@ -42,12 +42,12 @@ var DEMO=/[?&]demo=1/.test(location.search),all=[],cur=null,sec="",qs="",likes=J
 function $(i){return document.getElementById(i)}
 function api(p,o){o=o||{};o.headers={apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"};return fetch(U+p,o).then(function(r){if(!r.ok)throw 0;return r.json()})}
 function toast(t){var e=$("ts");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},2000)}
-function fmt(s){if(!s)return"";var m=Math.round(s/60);return m>=60?Math.floor(m/60)+" س "+(m%60)+" د":m+" دقيقة"}
+function fmt(s){if(!s)return"";s=Math.round(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60,p=function(n){return n<10?"0"+n:""+n};return h?h+":"+p(m)+":"+p(c):m+":"+p(c)}
 function url(a){return"https://archive.org/download/"+encodeURIComponent(a.ia_identifier)+"/"+encodeURIComponent(a.ia_filename)}
 function row(a){var d=document.createElement("div");d.className="item";
-var meta=[SEC[a.section],a.mosque,a.sheikh,fmt(a.duration_s)].filter(Boolean).join(" · ");
-d.innerHTML='<button class="pl" aria-label="تشغيل">▶</button><div class="t"><b></b><small></small></div><button class="h" aria-label="إعجاب">♥</button>';
-d.querySelector("b").textContent=a.title;d.querySelector("small").textContent=meta;
+var meta=[SEC[a.section],a.mosque].filter(Boolean).join(" · "),du=fmt(a.duration_s);
+d.innerHTML='<button class="pl" aria-label="تشغيل">▶</button><div class="t"><b></b><small></small></div><span class="du"></span><button class="h" aria-label="إعجاب">♥</button>';
+d.querySelector("b").textContent=a.title;d.querySelector("small").textContent=meta;d.querySelector(".du").textContent=du;
 d.querySelector(".pl").onclick=function(){play(a)};var h=d.querySelector(".h");if(likes[a.id])h.className="h on";
 h.onclick=function(){var on=!likes[a.id];likes[a.id]=on;if(!on)delete likes[a.id];localStorage.setItem("lk",JSON.stringify(likes));h.className="h"+(on?" on":"");
 if(!DEMO)api("/rest/v1/rpc/archive_like",{method:"POST",body:JSON.stringify({p_id:a.id,p_delta:on?1:-1})}).catch(function(){})};return d}
